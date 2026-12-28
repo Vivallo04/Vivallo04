@@ -1,4 +1,4 @@
-#  Hey! 🙋🏻‍♂️Vivallo here!
+#  Hey! 🙋🏻‍♂️Vivallo & Bai here! 
 
 ##  I am a Computer Engineer
 
