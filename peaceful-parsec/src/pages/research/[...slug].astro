@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { getEntries, formatDate } from '../../research';
+
+export async function getStaticPaths() {
+  const entries = await getEntries();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const links = [
+  { label: 'PDF', href: data.pdf },
+  { label: 'Publication', href: data.link },
+  { label: 'Code', href: data.code },
+].filter((l) => l.href);
+---
+
+<Layout title={`${data.title} | Andrés Vivallo`} description={data.summary}>
+  <main class="max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-20">
+    <a href="/research" class="text-sm text-muted-foreground hover:text-primary transition-colors">← Research</a>
+    <article class="mt-8">
+      <h1 class="text-2xl font-semibold text-foreground mb-2">{data.title}</h1>
+      <p class="text-sm text-muted-foreground">
+        {[data.authors, data.venue, formatDate(data.date)].filter(Boolean).join(' · ')}
+      </p>
+      {links.length > 0 && (
+        <p class="flex gap-4 mt-3 text-sm">
+          {links.map((l) => (
+            <a href={l.href} target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">{l.label}</a>
+          ))}
+        </p>
+      )}
+      <div class="article mt-10">
+        <Content />
+      </div>
+    </article>
+  </main>
+</Layout>
+
+<style is:global>
+  .article { line-height: 1.75; overflow-wrap: break-word; }
+  .article > * + * { margin-top: 1.25em; }
+  .article h2 { font-size: 1.25rem; font-weight: 600; margin-top: 2em; }
+  .article h3 { font-size: 1.1rem; font-weight: 600; margin-top: 1.75em; }
+  .article a { color: var(--primary); text-decoration: underline; }
+  .article ul { list-style: disc; padding-left: 1.5em; }
+  .article ol { list-style: decimal; padding-left: 1.5em; }
+  .article blockquote { border-left: 2px solid var(--primary); padding-left: 1em; color: var(--muted-foreground); }
+  .article pre { padding: 1em; border-radius: var(--radius); overflow-x: auto; font-size: 0.85rem; }
+  .article :not(pre) > code { background: var(--muted); padding: 0.1em 0.35em; border-radius: var(--radius); font-size: 0.9em; }
+  .article img, .article audio, .article iframe { max-width: 100%; }
+  .article table { display: block; overflow-x: auto; border-collapse: collapse; }
+  .article th, .article td { border: 1px solid var(--border); padding: 0.4em 0.75em; }
+</style>

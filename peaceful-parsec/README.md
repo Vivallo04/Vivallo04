@@ -44,3 +44,9 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Publishing research
+
+The section is currently hidden. Set `SHOW_RESEARCH` to `true` in `src/research.ts` to show it.
+
+Copy `src/content/research/_template.md` to a new file in the same folder, fill it in, set `draft: false`, and push. PDFs go in `public/papers/`.

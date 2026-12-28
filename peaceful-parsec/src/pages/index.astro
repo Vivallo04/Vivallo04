@@ -1,126 +1,202 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-import ProjectCard from '../components/ProjectCard.svelte';
-import InstagramLogo from 'phosphor-svelte/lib/InstagramLogo';
-import GithubLogo from 'phosphor-svelte/lib/GithubLogo';
-import XLogo from 'phosphor-svelte/lib/XLogo';
-import EnvelopeSimple from 'phosphor-svelte/lib/EnvelopeSimple';
-import LinkedinLogo from 'phosphor-svelte/lib/LinkedinLogo';
-import avatar from '../assets/avatar.jpeg';
-import aghataImg from '../assets/aghata.io.png';
-import tasuklyImg from '../assets/tasukly.io.png';
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import ProjectCard from "../components/ProjectCard.svelte";
+import InstagramLogo from "phosphor-svelte/lib/InstagramLogo";
+import GithubLogo from "phosphor-svelte/lib/GithubLogo";
+import XLogo from "phosphor-svelte/lib/XLogo";
+import EnvelopeSimple from "phosphor-svelte/lib/EnvelopeSimple";
+import LinkedinLogo from "phosphor-svelte/lib/LinkedinLogo";
+import avatar from "../assets/avatar.jpeg";
+
+import tasuklyImg from "../assets/tasukly.io.png";
+import { getEntries, SHOW_RESEARCH } from "../research";
+
+// Don't invite visitors to an empty page: research links appear with the first post.
+const hasPosts = (await getEntries()).length > 0;
 ---
 
 <Layout
-  title="Vivallo | Full Stack Engineer"
-  description="Portfolio and services for modern web product development with Astro and Svelte."
+    title="Vivallo | Computer Engineer"
+    description="Personal website and portfolio for Vivallo"
 >
-  <div class="min-h-screen relative selection:bg-primary/30">
-    <main class="max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-20 overflow-hidden">
+    <div class="min-h-screen relative">
+        <main class="max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-20 overflow-hidden">
+            <!-- HEADER -->
+            <header class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-16 sm:mb-20">
+                <!-- Avatar & Name -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <Image
+                        src={avatar}
+                        alt="Profile"
+                        width={56}
+                        height={56}
+                        loading="eager"
+                        class="w-14 h-14 rounded-full border border-border object-cover"
+                    />
+                    <div>
+                        <h1 class="text-xl font-semibold text-foreground">
+                            Andrés Vivallo
+                        </h1>
+                        <p class="text-muted-foreground text-sm">
+                            Computer Engineer&nbsp;· AI research&nbsp;· <span lang="fr">Flûtiste</span>
+                        </p>
+                    </div>
+                </div>
 
-      <!-- HEADER -->
-      <header class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-16 sm:mb-20">
-        <!-- Avatar & Name -->
-        <div class="flex items-center gap-2">
-          <Image
-            src={avatar}
-            alt="Profile"
-            width={56}
-            height={56}
-            loading="eager"
-            class="w-14 h-14 rounded-full border border-border object-cover"
-            style="object-position: center 10%;"
-          />
-          <div>
-            <h1 class="text-xl font-semibold text-foreground">Andrés Vivallo</h1>
-            <p class="text-muted-foreground text-sm">Full Stack Engineer</p>
-          </div>
-        </div>
+                <!-- Circular Social Icons -->
+                <div class="flex items-center -ml-3 sm:ml-0 sm:gap-3">
+                    {hasPosts && (
+                        <a
+                            href="/research"
+                            class="text-sm text-muted-foreground hover:text-primary transition-colors ml-3 py-3 sm:ml-0 sm:py-0 mr-2"
+                        >
+                            Research
+                        </a>
+                    )}
+                    <a
+                        href="https://www.instagram.com/vivallo_04/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                        class="p-3 sm:p-1.5 sm:-m-1.5 text-muted-foreground hover:text-primary transition-colors"
+                    >
+                        <InstagramLogo class="w-5 h-5" />
+                    </a>
+                    <a
+                        href="https://github.com/Vivallo04"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub"
+                        class="p-3 sm:p-1.5 sm:-m-1.5 text-muted-foreground hover:text-primary transition-colors"
+                    >
+                        <GithubLogo class="w-5 h-5" />
+                    </a>
+                    <a
+                        href="https://x.com/vivallo04"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="X (Twitter)"
+                        class="p-3 sm:p-1.5 sm:-m-1.5 text-muted-foreground hover:text-primary transition-colors"
+                    >
+                        <XLogo class="w-5 h-5" />
+                    </a>
+                    <a
+                        href="https://www.linkedin.com/in/andr%C3%A9s-vivallo/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                        class="p-3 sm:p-1.5 sm:-m-1.5 text-muted-foreground hover:text-primary transition-colors"
+                    >
+                        <LinkedinLogo size="20" />
+                    </a>
+                    <a
+                        href="mailto:andresvivallo@lambdahq.co"
+                        aria-label="Email"
+                        class="p-3 sm:p-1.5 sm:-m-1.5 text-muted-foreground hover:text-primary transition-colors"
+                    >
+                        <EnvelopeSimple class="w-5 h-5" />
+                    </a>
+                </div>
+            </header>
 
-        <!-- Circular Social Icons -->
-        <div class="flex gap-3">
-          <a href="https://www.instagram.com/vivallo_04/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-muted-foreground hover:text-foreground transition-colors">
-            <InstagramLogo class="w-5 h-5" />
-          </a>
-          <a href="https://github.com/Vivallo04" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-muted-foreground hover:text-foreground transition-colors">
-            <GithubLogo class="w-5 h-5" />
-          </a>
-          <a href="https://x.com/VivalloAndres" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="text-muted-foreground hover:text-foreground transition-colors">
-            <XLogo class="w-5 h-5" />
-          </a>
-          <a href="https://www.linkedin.com/in/andr%C3%A9s-vivallo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-muted-foreground hover:text-foreground transition-colors">
-            <LinkedinLogo size="20" />
-          </a>
-          <a href="mailto:andresvivallo@lambdahq.co" aria-label="Email" class="text-muted-foreground hover:text-foreground transition-colors">
-            <EnvelopeSimple class="w-5 h-5" />
-          </a>
-        </div>
-      </header>
+            <!-- HERO / HEADLINE -->
+            <section class="mb-20">
+                <p class="text-muted-foreground text-lg leading-relaxed max-w-2xl">
+                    Hey! Vivallo here. I am a Computer Engineer and <span lang="fr">flûtiste</span>
+                    based in Paris 🇫🇷. I do many things and build lots of
+                    software; some of it open-source, most of it for{" "}
+                    <a
+                        href="https://www.lambdahq.co"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity"
+                    >Lambda</a>. You can check out some of the projects in the links below.
+                </p>
+            </section>
 
-      <!-- HERO / HEADLINE -->
-      <section class="mb-20">
-        <p class="text-muted-foreground text-lg leading-relaxed max-w-2xl">
-          Hey! Vivallo here. I am a Computer Engineer and flutist in Paris 🇫🇷. I do many things (as many others) and build lots of software; some of it open-source, most of it in my company <a href="https://www.lambdahq.co" target="_blank" rel="noopener noreferrer" class="text-foreground underline underline-offset-2 hover:text-primary transition-colors">Lambda</a>. You can check out some of the projects in the links below.
-        </p>
-      </section>
+            <!-- NOT SO OPEN SOURCE -->
+            <section class="mb-12">
+                <h3 class="text-foreground font-semibold text-xl mb-8">
+                    My Projects
+                </h3>
 
+                <ProjectCard
+                    title="Aghata.io"
+                    description="Get your time back, let Aghata do the work for you"
+                    imageSrc="https://aghata.io/og/default.png"
+                    href="https://aghata.io"
+                />
+                <ProjectCard
+                    title="Tasuky.io"
+                    description="An app for personal trainers and gyms focused on reducing churn and a better experience for all."
+                    imageSrc={tasuklyImg.src}
+                    href="https://tasuky.io"
+                />
+            </section>
 
-      <!-- NOT SO OPEN SOURCE -->
-      <section class="mb-12">
-        <h3 class="text-foreground font-semibold text-xl mb-8">My Startup(s)</h3>
+            <!-- INDEPENDENT RESEARCH -->
+            {SHOW_RESEARCH && (
+                <section class="mb-16">
+                    <h3 class="text-foreground font-semibold text-xl mb-4">
+                        Research
+                    </h3>
+                    <p class="text-muted-foreground text-lg leading-relaxed max-w-2xl">
+                        Independent research on AI and music.
+                    </p>
+                    {hasPosts && (
+                        <a
+                            href="/research"
+                            class="inline-block mt-3 text-sm text-primary underline underline-offset-2 hover:opacity-80 transition-opacity"
+                        >
+                            Read papers and posts →
+                        </a>
+                    )}
+                </section>
+            )}
 
-        <ProjectCard
-          title="Aghata.io"
-          description="Get your time back, let Aghata do the work for you"
-          imageSrc={aghataImg.src}
-          imageScale={1.2}
-          href="https://aghata.io"
-        />
-        <ProjectCard
-          title="Tasuky.io"
-          description="An app for personal trainers and gyms focused on reducing churn and a better experience for all."
-          imageSrc={tasuklyImg.src}
-          href="https://tasuky.io"
-        />
-      </section>
+            <!-- OPEN SOURCE PROJECTS -->
+            <section class="mb-16">
+                <h3 class="text-foreground font-semibold text-xl mb-8">
+                    Open Source Projects
+                </h3>
 
-
-      <!-- OPEN SOURCE PROJECTS -->
-      <section class="mb-16">
-        <h3 class="text-foreground font-semibold text-xl mb-8">Open Source Projects</h3>
-
-        <ProjectCard
-          title="TreeTop"
-          description="A tool for visualizing memory usage in the form of a TreeMap written in Rust."
-          tags={['Rust']}
-          href="https://github.com/Vivallo04/treetop-cli"
-          imageSrc="https://opengraph.githubassets.com/1/Vivallo04/treetop-cli"
-        />
-        <ProjectCard
-          title="Pulsos"
-          description="The ultimate DevOps command center for your terminal. Unify CI/CD pipelines, monitor API health."
-          tags={['Rust']}
-          href="https://github.com/Vivallo04/pulsos-cli"
-          imageSrc="https://opengraph.githubassets.com/1/Vivallo04/pulsos-cli"
-        />
-      </section>
-    </main>
-  </div>
-<script is:inline>
-  // PostHog: track project_link_clicked
-  document.addEventListener('click', function(e) {
-    var link = e.target.closest('a[href]');
-    if (!link) return;
-    var section = link.closest('section');
-    if (!section) return;
-    if (window.posthog) {
-      posthog.capture('project_link_clicked', {
-        href: link.href,
-        text: link.innerText.trim() || link.getAttribute('aria-label') || '',
-        section: section.querySelector('h3') ? section.querySelector('h3').innerText.trim() : ''
-      });
-    }
-  });
-</script>
+                <ProjectCard
+                    title="TreeTop"
+                    description="A tool for visualizing memory usage in the form of a TreeMap written in Rust."
+                    tags={["Rust"]}
+                    href="https://github.com/Vivallo04/treetop-cli"
+                    imageSrc="https://opengraph.githubassets.com/1/Vivallo04/treetop-cli"
+                />
+                <ProjectCard
+                    title="Pulsos"
+                    description="The ultimate DevOps command center for your terminal. Unify CI/CD pipelines, monitor API health."
+                    tags={["Rust"]}
+                    href="https://github.com/Vivallo04/pulsos-cli"
+                    imageSrc="https://opengraph.githubassets.com/1/Vivallo04/pulsos-cli"
+                />
+            </section>
+        </main>
+    </div>
+    <script is:inline>
+        // PostHog: track project_link_clicked
+        document.addEventListener("click", function (e) {
+            var link = e.target.closest("a[href]");
+            if (!link) return;
+            var section = link.closest("section");
+            if (!section) return;
+            if (window.posthog) {
+                posthog.capture("project_link_clicked", {
+                    href: link.href,
+                    text:
+                        link.innerText.trim() ||
+                        link.getAttribute("aria-label") ||
+                        "",
+                    section: section.querySelector("h3")
+                        ? section.querySelector("h3").innerText.trim()
+                        : "",
+                });
+            }
+        });
+    </script>
 </Layout>

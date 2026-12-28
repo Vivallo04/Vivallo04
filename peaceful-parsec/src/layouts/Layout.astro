@@ -1,99 +1,132 @@
 ---
-import '../styles/theme.css';
-import ogImage from '../assets/og.png';
-import PostHog from '../components/posthog.astro';
-import Analytics from '@vercel/analytics/astro';
+import "../styles/theme.css";
+import defaultOgImage from "../assets/og.png";
+import type { ImageMetadata } from "astro";
+import PostHog from "../components/posthog.astro";
+import Analytics from "@vercel/analytics/astro";
 
 interface Props {
-	title?: string;
-	description?: string;
-	lang?: string;
-	theme?: 'dark' | 'light';
-	htmlClass?: string;
+    title?: string;
+    description?: string;
+    lang?: string;
+    theme?: "dark" | "light";
+    htmlClass?: string;
+    ogImage?: ImageMetadata;
 }
 
 const {
-	title = 'Vivallo | Full Stack Engineer',
-	description = 'Portfolio and services for modern web product development with Astro and Svelte.',
-	lang = 'en',
-	theme = 'dark',
-	htmlClass = ''
+    title = "Vivallo | Computer Engineer",
+    description = "Personal website and portfolio for Vivallo",
+    lang = "en",
+    theme = "dark",
+    htmlClass = "",
+    ogImage = defaultOgImage,
 } = Astro.props;
 
-const ogUrl = new URL(ogImage.src, Astro.site ?? 'https://vivallo.xyz').href;
+const ogUrl = new URL(ogImage.src, Astro.site ?? "https://vivallo.xyz").href;
 ---
 
 <!doctype html>
-<html lang={lang} class={[theme, htmlClass].filter(Boolean).join(' ')}>
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content={description} />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#332d4a" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-		<title>{title}</title>
-		<!-- Open Graph -->
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:image" content={ogUrl} />
-		<!-- Twitter Card -->
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={ogUrl} />
-		<script is:inline defer src="https://stats.lambdahq.co/script.js" data-website-id="dc449e4f-1470-4ca2-90da-a64c90693f47"></script>
-		<!-- Meta Pixel -->
-		<script is:inline>
-		!function(f,b,e,v,n,t,s)
-		{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-		n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-		if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-		n.queue=[];t=b.createElement(e);t.async=!0;
-		t.src=v;s=b.getElementsByTagName(e)[0];
-		s.parentNode.insertBefore(t,s)}(window,document,'script',
-		'https://connect.facebook.net/en_US/fbevents.js');
-		fbq('init','1495894482151609');
-		fbq('track','PageView');
-		</script>
-		<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1495894482151609&ev=PageView&noscript=1" /></noscript>
-		<!-- End Meta Pixel -->
-		<!-- PostHog -->
-		<PostHog />
-		<slot name="head" />
-	</head>
-	<body>
-		<div class="site-root">
-			<slot />
-		</div>
-		<Analytics />
-	</body>
+<html lang={lang} class={[theme, htmlClass].filter(Boolean).join(" ")}>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="generator" content={Astro.generator} />
+        <meta name="theme-color" content="#000000" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <title>{title}</title>
+        <!-- Open Graph -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={ogUrl} />
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogUrl} />
+        <script
+            is:inline
+            defer
+            src="https://stats.lambdahq.co/script.js"
+            data-website-id="dc449e4f-1470-4ca2-90da-a64c90693f47"
+        ></script>
+        <!-- Meta Pixel -->
+        <script is:inline>
+            !(function (f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function () {
+                    n.callMethod
+                        ? n.callMethod.apply(n, arguments)
+                        : n.queue.push(arguments);
+                };
+                if (!f._fbq) f._fbq = n;
+                n.push = n;
+                n.loaded = !0;
+                n.version = "2.0";
+                n.queue = [];
+                t = b.createElement(e);
+                t.async = !0;
+                t.src = v;
+                s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s);
+            })(
+                window,
+                document,
+                "script",
+                "https://connect.facebook.net/en_US/fbevents.js",
+            );
+            fbq("init", "1495894482151609");
+            fbq("track", "PageView");
+        </script>
+        <noscript>
+            <img
+                height="1"
+                width="1"
+                style="display:none"
+                src="https://www.facebook.com/tr?id=1495894482151609&ev=PageView&noscript=1"
+            />
+        </noscript>
+        <!-- End Meta Pixel -->
+        <!-- PostHog -->
+        <PostHog />
+        <slot name="head" />
+    </head>
+    <body>
+        <div class="site-root">
+            <slot />
+        </div>
+        <Analytics />
+    </body>
 </html>
 
 <style>
-	:global(*) {
-		box-sizing: border-box;
-	}
+    :global(*) {
+        box-sizing: border-box;
+    }
 
-	html,
-	body {
-		margin: 0;
-		padding: 0;
-		width: 100%;
-		min-height: 100%;
-	}
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100%;
+    }
 
-	body {
-		line-height: 1.5;
-		text-rendering: optimizeLegibility;
-		-webkit-font-smoothing: antialiased;
-	}
+    body {
+        line-height: 1.5;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
 
-	.site-root {
-		min-height: 100vh;
-	}
+    .site-root {
+        min-height: 100vh;
+    }
 </style>

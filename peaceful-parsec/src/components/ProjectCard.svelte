@@ -9,20 +9,6 @@
   }
 
   let { title, description, tags = [], href, imageSrc, imageScale = 1 }: Props = $props();
-
-  const tagColors = {
-    'TypeScript': '#3178c6',
-    'Astro': '#ff5a03',
-    'Rust': '#dea584',
-    'Go': '#00add8',
-    'React': '#61dafb',
-    'Node.js': '#339933',
-    'PostgreSQL': '#336791',
-    'Svelte': '#ff3e00',
-    'Python': '#3572A5',
-    'Next.js': '#ffffff',
-    'Tailwind': '#38bdf8'
-  };
 </script>
 
 <svelte:element this={href ? 'a' : 'div'} href={href || undefined} target={href ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined} class="flex flex-col sm:flex-row gap-4 sm:gap-5 mb-10 sm:mb-8 group cursor-pointer">
@@ -45,8 +31,7 @@
     <!-- Tags -->
     <div class="flex flex-wrap gap-2">
       {#each tags as tag}
-        <span class="px-3 py-1 text-xs border rounded-full font-medium"
-              style="color: {tagColors[tag] || '#d4d4d8'}; background-color: {tagColors[tag] ? tagColors[tag] + '1A' : 'rgba(255,255,255,0.05)'}; border-color: {tagColors[tag] ? tagColors[tag] + '33' : 'rgba(255,255,255,0.1)'};">
+        <span class="px-3 py-1 text-xs border border-border rounded-full text-muted-foreground font-medium">
           {tag}
         </span>
       {/each}

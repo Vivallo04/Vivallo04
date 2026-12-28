@@ -1,0 +1,66 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getEntries, formatDate, topicLabels, SHOW_RESEARCH } from '../../research';
+
+if (!SHOW_RESEARCH) return Astro.redirect('/');
+
+const entries = await getEntries();
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'paper', label: 'Papers' },
+  { id: 'ai', label: 'AI' },
+  { id: 'music', label: 'Music' },
+];
+---
+
+<Layout title="Research | Andrés Vivallo" description="Papers and short posts on AI and music.">
+  <main class="max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-20">
+    <a href="/" class="text-sm text-muted-foreground hover:text-primary transition-colors">← Home</a>
+    <h1 class="text-2xl font-semibold text-foreground mt-8 mb-2">Research</h1>
+    <p class="text-muted-foreground mb-8">Papers and short posts on AI and music.</p>
+
+    <div class="flex gap-2 mb-10">
+      {filters.map((f) => (
+        <button type="button" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}
+          class="px-3 py-1 text-xs font-medium border border-border rounded-full cursor-pointer text-foreground hover:bg-secondary aria-pressed:bg-primary aria-pressed:border-primary aria-pressed:text-primary-foreground">
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <ul>
+      {entries.map(({ id, data }) => (
+        <li class="mb-8" data-tags={['all', data.kind, ...data.topics].join(' ')}>
+          <a href={`/research/${id}`} class="block group">
+            <p class="text-xs text-muted-foreground mb-1">
+              {formatDate(data.date)} · {data.kind === 'paper' ? 'Paper' : 'Post'} · {data.topics.map((t) => topicLabels[t]).join(', ')}
+              {data.draft && ' · Draft'}
+            </p>
+            <h2 class="text-foreground text-lg font-medium mb-1 group-hover:text-primary transition-colors">{data.title}</h2>
+            <p class="text-muted-foreground text-sm leading-relaxed">{data.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p id="empty" class="text-muted-foreground text-sm" hidden={entries.length > 0}>Nothing here yet.</p>
+  </main>
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-tags]');
+
+  function apply(filter: string) {
+    if (![...buttons].some((b) => b.dataset.filter === filter)) filter = 'all';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    items.forEach((li) => (li.hidden = !li.dataset.tags!.split(' ').includes(filter)));
+    document.getElementById('empty')!.hidden = [...items].some((li) => !li.hidden);
+    const url = new URL(location.href);
+    if (filter === 'all') url.searchParams.delete('filter');
+    else url.searchParams.set('filter', filter);
+    history.replaceState(null, '', url);
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+  apply(new URLSearchParams(location.search).get('filter') ?? 'all');
+</script>
